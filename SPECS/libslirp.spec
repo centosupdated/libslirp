@@ -1,12 +1,15 @@
 Name:           libslirp
 Version:        4.3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
 License:        BSD and MIT
 URL:            https://gitlab.freedesktop.org/slirp/%{name}
-Source0:        https://elmarco.fedorapeople.org/%{name}-%{version}.tar.xz
+Source0:        %{url}/-/archive/v%{version}/%{name}-%{version}.tar.xz
+# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1821193
+# backported:  https://gitlab.freedesktop.org/slirp/libslirp/-/merge_requests/41
+Patch0:         libslirp-coverity.patch
 
 BuildRequires:  git-core
 BuildRequires:  meson
@@ -52,6 +55,11 @@ developing applications that use %{name}.
 
 
 %changelog
+* Thu May 28 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-3
+- fix static analysis issues merged upstream
+  (https://gitlab.freedesktop.org/slirp/libslirp/-/merge_requests/41)
+- Related: #1821193
+
 * Mon May 11 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-2
 - initial libslirp build for container-tools 8.3.0 module
 - Resolves: #1821193
