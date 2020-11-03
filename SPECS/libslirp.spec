@@ -1,16 +1,12 @@
 Name:           libslirp
-Version:        4.3.0
-Release:        3%{?dist}
+Version:        4.3.1
+Release:        1%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
 License:        BSD and MIT
 URL:            https://gitlab.freedesktop.org/slirp/%{name}
-Source0:        %{url}/-/archive/v%{version}/%{name}-%{version}.tar.xz
-# related bug: https://bugzilla.redhat.com/show_bug.cgi?id=1823657
-# backported:  https://gitlab.freedesktop.org/slirp/libslirp/-/merge_requests/41
-Patch0:         libslirp-coverity.patch
-
+Source0:        https://elmarco.fedorapeople.org/libslirp-%{version}.tar.xz
 BuildRequires:  git-core
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -55,14 +51,26 @@ developing applications that use %{name}.
 
 
 %changelog
+* Thu Jul 30 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.1-1
+- update to https://gitlab.freedesktop.org/slirp/libslirp/-/releases/v4.3.1
+- Related: #1821193
+
+* Wed Jul 08 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-5
+- replace patch for CVE-2020-10756 with dedicated upstream one
+- Related: #1821193
+
+* Fri Jul 03 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-4
+- fix "CVE-2020-10756 QEMU: slirp: networking out-of-bounds read information disclosure vulnerability"
+- Related: #1821193
+
 * Thu May 28 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-3
 - fix static analysis issues merged upstream
   (https://gitlab.freedesktop.org/slirp/libslirp/-/merge_requests/41)
-- Related: #1823657
+- Related: #1821193
 
 * Mon May 11 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.0-2
-- initial libslirp build for container-tools 8.2.1 module
-- Resolves: #1823657
+- initial libslirp build for container-tools 8.3.0 module
+- Resolves: #1821193
 
 * Thu Apr 23 2020 Marc-André Lureau <marcandre.lureau@redhat.com> - 4.3.0-1
 - New v4.3.0 release
