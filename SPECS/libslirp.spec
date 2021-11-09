@@ -1,12 +1,22 @@
 Name:           libslirp
-Version:        4.3.1
+Version:        4.4.0
 Release:        1%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
 License:        BSD and MIT
 URL:            https://gitlab.freedesktop.org/slirp/%{name}
-Source0:        https://elmarco.fedorapeople.org/libslirp-%{version}.tar.xz
+Source0:        %{url}/-/archive/v%{version}/%{name}-%{version}.tar.xz
+Patch0001: 0001-Add-mtod_check.patch
+Patch0002: 0002-bootp-limit-vendor-specific-area-to-input-packet-mem.patch
+Patch0003: 0003-bootp-check-bootp_input-buffer-size.patch
+Patch0004: 0004-upd6-check-udp6_input-buffer-size.patch
+Patch0005: 0005-tftp-check-tftp_input-buffer-size.patch
+Patch0006: 0006-tftp-introduce-a-header-structure.patch
+Patch0007: 0007-udp-check-upd_input-buffer-size.patch
+Patch0008: 0001-Fix-DHCP-broken-in-libslirp-v4.6.0.patch
+
+
 BuildRequires:  git-core
 BuildRequires:  meson
 BuildRequires:  gcc
@@ -51,6 +61,10 @@ developing applications that use %{name}.
 
 
 %changelog
+* Mon Jun 28 2021 Jindrich Novy <jnovy@redhat.com> - 4.4.0-1
+- Fix CVE-2021-3592 CVE-2021-3593 CVE-2021-3594 CVE-2021-3595 out-of-bounds access
+- Related: #1934415
+
 * Thu Jul 30 2020 Jindrich Novy <jnovy@redhat.com> - 4.3.1-1
 - update to https://gitlab.freedesktop.org/slirp/libslirp/-/releases/v4.3.1
 - Related: #1821193
