@@ -1,6 +1,6 @@
 Name:           libslirp
 Version:        4.4.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
@@ -61,6 +61,10 @@ developing applications that use %{name}.
 
 
 %changelog
+* Wed Feb 09 2022 Jindrich Novy <jnovy@redhat.com> - 4.4.0-5
+- add gating.yaml
+- Related: #2000051
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 4.4.0-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
