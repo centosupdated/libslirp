@@ -1,6 +1,6 @@
 Name:           libslirp
 Version:        4.4.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
@@ -15,6 +15,8 @@ Patch0005: 0005-tftp-check-tftp_input-buffer-size.patch
 Patch0006: 0006-tftp-introduce-a-header-structure.patch
 Patch0007: 0007-udp-check-upd_input-buffer-size.patch
 Patch0008: 0001-Fix-DHCP-broken-in-libslirp-v4.6.0.patch
+Patch0009: 0001-New-utility-slirp_ether_ntoa.patch
+Patch00010: 0002-Replace-inet_ntoa-with-safer-inet_ntop.patch
 
 
 BuildRequires:  git-core
@@ -61,6 +63,10 @@ developing applications that use %{name}.
 
 
 %changelog
+* Fri Feb 11 2022 Jindrich Novy <jnovy@redhat.com> - 4.4.0-6
+- add patches fixing gating tests from Marc-André Lureau
+- Related: #2000051
+
 * Wed Feb 09 2022 Jindrich Novy <jnovy@redhat.com> - 4.4.0-5
 - add gating.yaml
 - Related: #2000051
