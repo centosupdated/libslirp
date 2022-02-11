@@ -1,6 +1,6 @@
 Name:           libslirp
 Version:        4.4.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        A general purpose TCP-IP emulator
 
 # check the SPDX tags in source files for details
@@ -63,6 +63,10 @@ developing applications that use %{name}.
 
 
 %changelog
+* Fri Feb 11 2022 Jindrich Novy <jnovy@redhat.com> - 4.4.0-7
+- fix also socket.c, thanks to Marc-André Lureau
+- Related: #2000051
+
 * Fri Feb 11 2022 Jindrich Novy <jnovy@redhat.com> - 4.4.0-6
 - add patches fixing gating tests from Marc-André Lureau
 - Related: #2000051
